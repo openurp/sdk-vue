@@ -97,7 +97,7 @@ import { buildScheduleSessions } from '@openurp/sdk-vue/schedule'
 
 因此既有消费端的 `import { ... } from '@openurp/sdk-vue'` 不用改。开发时注意两点：
 
-1. `dependencies` 里是 registry 上的版本号（当前 `^0.0.3`），**不写 `link:`**——
+1. `dependencies` 里是 registry 上的版本号（当前 `^0.0.4`），**不写 `link:`**——
    要联调 ems-app 的改动，先在上游发开发预览版（`beangle/ems/packages/ems-app` 下
    `pnpm release:dev`），再 `pnpm install`；
 2. 本包按 `exports` 解析到 ems-app 的 `dist`，拿不到新版本时 typecheck / build / test

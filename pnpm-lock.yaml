@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@beangle/bui-vue':
-        specifier: ^0.0.5
-        version: 0.0.5(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
+        specifier: ^0.0.6
+        version: 0.0.6(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
       '@beangle/ems-app':
-        specifier: ^0.0.3
-        version: 0.0.3(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue-router@4.6.4(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
+        specifier: ^0.0.4
+        version: 0.0.4(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue-router@4.6.4(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
     devDependencies:
       '@vitejs/plugin-vue':
         specifier: ^6.0.1
@@ -83,15 +83,15 @@ packages:
     resolution: {integrity: sha512-Vj1jF3cPfxg7OAfoI7QnVKLoILlm2JF9pnVHrX8qx7AHMiYWT+NDAA7jChlNgRS4WTLc/fD1lXLmPixluj+3Gg==}
     engines: {node: '>=6.9.0'}
 
-  '@beangle/bui-vue@0.0.5':
-    resolution: {integrity: sha512-KKfgETsFhcP9RGQ65J4/IxyllSVhM1I8itjbrTLtRlMBmabbAhkHemncGCqQ2XDKQPJI5sEDv226Y+q97UBLSA==}
+  '@beangle/bui-vue@0.0.6':
+    resolution: {integrity: sha512-jAQcP2xTKe87iPoXf8b8YNqsc2RLa76a370l6HKr4b3L+iNIYJ59YB8OtPhoo3q2YJ2ldDbgqfyz//w8rIx2iQ==}
     peerDependencies:
       tdesign-icons-vue-next: ^0.4.4
       tdesign-vue-next: ^1.20.1
       vue: ^3.5.22
 
-  '@beangle/ems-app@0.0.3':
-    resolution: {integrity: sha512-pJygOWXSJYWOHSI8w3dQAncA45fQuIpZDMysqaxm5U11w/qsFUOjGVHGY/iq6pZUNGzkZbX/4wO3hhgDvxlC3g==}
+  '@beangle/ems-app@0.0.4':
+    resolution: {integrity: sha512-Teho3RgZrUWU+Vrs435OHHaymwbvWdjLUBHnqK5e+5DF1B7CKnjwI0rYsckLopvE9HAvThBthLYDmJDzcyr6/w==}
     peerDependencies:
       tdesign-icons-vue-next: '*'
       tdesign-vue-next: '*'
@@ -1169,15 +1169,15 @@ snapshots:
       '@babel/helper-string-parser': 7.29.7
       '@babel/helper-validator-identifier': 7.29.7
 
-  '@beangle/bui-vue@0.0.5(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))':
+  '@beangle/bui-vue@0.0.6(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))':
     dependencies:
       tdesign-icons-vue-next: 0.4.7(vue@3.5.40(typescript@5.9.2))
       tdesign-vue-next: 1.20.5(vue@3.5.40(typescript@5.9.2))
       vue: 3.5.40(typescript@5.9.2)
 
-  '@beangle/ems-app@0.0.3(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue-router@4.6.4(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))':
+  '@beangle/ems-app@0.0.4(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue-router@4.6.4(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))':
     dependencies:
-      '@beangle/bui-vue': 0.0.5(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
+      '@beangle/bui-vue': 0.0.6(tdesign-icons-vue-next@0.4.7(vue@3.5.40(typescript@5.9.2)))(tdesign-vue-next@1.20.5(vue@3.5.40(typescript@5.9.2)))(vue@3.5.40(typescript@5.9.2))
       vue: 3.5.40(typescript@5.9.2)
       vue-router: 4.6.4(vue@3.5.40(typescript@5.9.2))
     optionalDependencies:
