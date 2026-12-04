@@ -1,6 +1,6 @@
 {
   "name": "@openurp/sdk-vue",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "sideEffects": [
@@ -47,8 +47,8 @@
     "vue-router": "^4.5.0"
   },
   "dependencies": {
-    "@beangle/ems-app": "^0.0.3",
-    "@beangle/bui-vue": "^0.0.5"
+    "@beangle/ems-app": "^0.0.4",
+    "@beangle/bui-vue": "^0.0.6"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
