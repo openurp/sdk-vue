@@ -1,9 +1,12 @@
 import { defaultCacheTtl, readLocalCache, writeLocalCache } from '../cache'
 import { EmsApiClient, EmsApiError } from '@beangle/ems-app'
 import type { Semester } from '../types'
+import { baseDataUrl } from './baseData'
 
 export interface SemesterApiOptions {
   apiBaseUrl?: string
+  /** API prefix for project semester endpoints, e.g. `/api/edu/grade`. */
+  apiBasePath?: string
   filter?: string
   cache?: boolean
   cacheTtl?: number
@@ -156,7 +159,7 @@ function fetchSemesters(projectId: string | number, options: SemesterApiOptions 
     headers: options.headers,
     fetcher: options.fetcher,
   })
-  return client.request<Semester[]>(`/api/base/semesters/${projectId}.json`, {
+  return client.request<Semester[]>(baseDataUrl(`/semesters/${projectId}.json`, options.apiBasePath), {
     query: {
       filter: options.filter ?? 'active',
     },

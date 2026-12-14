@@ -1,4 +1,5 @@
 export * from './code'
 export * from './context'
+export * from './baseData'
 export * from './semester'
 export * from './student'

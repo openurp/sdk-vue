@@ -1,9 +1,12 @@
 import { defaultCacheTtl, readLocalCache, writeLocalCache } from '../cache'
 import type { OpenurpDepartment, OpenurpProject } from '../types'
 import { EmsApiClient } from '@beangle/ems-app'
+import { baseDataUrl } from './baseData'
 
 export interface ContextApiOptions {
   apiBaseUrl?: string
+  /** API prefix for project context endpoints, e.g. `/api/edu/grade`. */
+  apiBasePath?: string
   cache?: boolean
   refresh?: boolean
   cacheTtl?: number
@@ -41,7 +44,7 @@ export async function listContextProjects(options: ContextApiOptions = {}) {
     cacheKey: projectCacheKey,
     requestKey: 'context:projects',
     resource: 'context.projects',
-    path: '/api/base/context/projects.json',
+    path: baseDataUrl('/context/projects.json', options.apiBasePath),
     normalize: normalizeProjects,
     options: {
       ...options,
@@ -71,7 +74,7 @@ export async function listContextDepartments(projectId?: string | number, option
     requestKey: `context:departments:${currentProjectId}`,
     resource: 'context.departments',
     projectId: currentProjectId,
-    path: '/api/base/context/departments.json',
+    path: baseDataUrl('/context/departments.json', options.apiBasePath),
     normalize: normalizeDepartments,
     options,
   })
