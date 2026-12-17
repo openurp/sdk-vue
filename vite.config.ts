@@ -17,6 +17,7 @@ export default defineConfig({
         index: fileURLToPath(new URL('./src/index.ts', import.meta.url)),
         wide: fileURLToPath(new URL('./src/wide.ts', import.meta.url)),
         schedule: fileURLToPath(new URL('./src/schedule.ts', import.meta.url)),
+        pc: fileURLToPath(new URL('./src/pc.ts', import.meta.url)),
       },
       formats: ['es'],
       fileName: (format, entryName) => `${entryName}.js`,
@@ -31,6 +32,7 @@ export default defineConfig({
         // 接入层不打包进本包，保持运行时单实例（消费端按 dependencies 解析）
         '@beangle/ems-app',
         '@beangle/ems-app/pc',
+        '@beangle/bui-vue',
         /^tdesign-vue-next\//,
         /^tdesign-icons-vue-next\//,
       ],

@@ -7,6 +7,7 @@
  *
  * 依赖解析：ems-app 由本包统一传递依赖，不打包进本包。应用只依赖 `@openurp/sdk-vue`，
  * 不直接声明 ems-app，避免版本分叉和双实例；升级 ems-app 时统一升级本包。
+ * PC 专用组件与样式从 `@openurp/sdk-vue/pc` 导入，保持移动端主入口轻量。
  */
 export * from '@beangle/ems-app'
 // PC 独立部署壳（AppShell + 语言/主题/全屏开关）；移动端请勿引用（会带上 tdesign）
