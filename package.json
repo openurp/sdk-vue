@@ -1,6 +1,6 @@
 {
   "name": "@openurp/sdk-vue",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "license": "GPL-3.0-or-later",
   "type": "module",
   "sideEffects": [
@@ -22,6 +22,10 @@
     "./schedule": {
       "types": "./dist/schedule.d.ts",
       "default": "./dist/schedule.js"
+    },
+    "./pc": {
+      "types": "./dist/pc.d.ts",
+      "default": "./dist/pc.js"
     },
     "./dist/index.css": "./dist/index.css",
     "./styles/app-shell.css": "./src/styles/app-shell.css"
@@ -47,8 +51,8 @@
     "vue-router": "^4.5.0"
   },
   "dependencies": {
-    "@beangle/ems-app": "^0.0.4",
-    "@beangle/bui-vue": "^0.0.6"
+    "@beangle/bui-vue": "^0.0.7",
+    "@beangle/ems-app": "^0.0.5"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",

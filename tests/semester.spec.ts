@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
   formatSemester,
+  formatSemesterLabel,
   formatSemesterName,
   formatSemesterRange,
+  formatSemesterTerm,
   parseSemesterDate,
   resolveCurrentSemester,
   resolveDefaultSemester,
@@ -19,8 +21,22 @@ describe('semester utils', () => {
   it('formatSemester / formatSemesterName / formatSemesterRange', () => {
     expect(formatSemesterName({ name: '1' })).toBe('第1学期')
     expect(formatSemesterName({ name: '第一学期' })).toBe('第一学期')
+    expect(formatSemesterName({ name: '上' })).toBe('上学期')
+    expect(formatSemesterName({ name: '下' })).toBe('下学期')
+    expect(formatSemesterName({ name: '1学期' })).toBe('第1学期')
+    expect(formatSemesterName({ name: '一学期' })).toBe('第一学期')
     expect(formatSemester(semesters[0])).toBe('2024-2025学年 第1学期')
     expect(formatSemesterRange(semesters[0])).toBe('09-09 ~ 01-12')
+  })
+
+  it('formatSemesterTerm / formatSemesterLabel 识别常见学期写法', () => {
+    expect(formatSemesterTerm('01')).toBe('第1学期')
+    expect(formatSemesterTerm('上')).toBe('上学期')
+    expect(formatSemesterTerm('秋')).toBe('秋季学期')
+    expect(formatSemesterLabel('2024-2025 1')).toBe('2024-2025学年 第1学期')
+    expect(formatSemesterLabel('2024-2025 上')).toBe('2024-2025学年 上学期')
+    expect(formatSemesterLabel('2024-2025学年 第2学期')).toBe('2024-2025学年 第2学期')
+    expect(formatSemesterLabel('下')).toBe('下学期')
   })
 
   it('resolveCurrentSemester 命中包含今天的学期', () => {

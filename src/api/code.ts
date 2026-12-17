@@ -1,9 +1,12 @@
-import { defaultCacheTtl, readLocalCache, writeLocalCache } from '../cache'
+import { defaultCacheTtl, readSessionCache, writeSessionCache } from '../cache'
 import type { CodeItem } from '../types'
 import { EmsApiClient } from '@beangle/ems-app'
+import { baseDataUrl } from './baseData'
 
 export interface CodeApiOptions {
   apiBaseUrl?: string
+  /** API prefix for project code endpoints, e.g. `/api/edu/grade`. */
+  apiBasePath?: string
   cache?: boolean
   cacheTtl?: number
   headers?: HeadersInit
@@ -21,7 +24,7 @@ export function codeCacheKey(projectId: string | number, code: string) {
 export async function listCodeItems(projectId: string | number, code: string, options: CodeApiOptions = {}) {
   const cacheEnabled = options.cache !== false
   const cacheKey = codeCacheKey(projectId, code)
-  const cached = cacheEnabled ? readLocalCache<CodeItem>(cacheKey) : { entry: null, expired: true }
+  const cached = cacheEnabled ? readSessionCache<CodeItem>(cacheKey) : { entry: null, expired: true }
 
   // 校验缓存 schema 版本，避免升级后消费旧版本写入的脏数据。
   if (cached.entry?.version === CODE_CACHE_VERSION && !cached.expired) return cached.entry.items
@@ -34,7 +37,7 @@ export async function listCodeItems(projectId: string | number, code: string, op
     .then((items) => {
       if (cacheEnabled) {
         const now = Date.now()
-        writeLocalCache(cacheKey, {
+        writeSessionCache(cacheKey, {
           version: CODE_CACHE_VERSION,
           projectId,
           resource: 'dict',
@@ -62,7 +65,7 @@ async function fetchCodeItems(projectId: string | number, code: string, options:
     headers: options.headers,
     fetcher: options.fetcher,
   })
-  const payload = await client.request<unknown>(`/api/base/code/${projectId}/${code}.json`)
+  const payload = await client.request<unknown>(baseDataUrl(`/code/${projectId}/${code}.json`, options.apiBasePath))
   return normalizeCodeItems(payload)
 }
 

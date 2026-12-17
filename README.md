@@ -49,7 +49,7 @@ http://localhost:5173/edu/learning/courses?micro=1
 ```
 
 该标记在模块加载时快照，因此应用初始化用 `history.replaceState` 清理一次性参数也不会丢失。
-壳层外边距可用 `--microshell-padding`（默认 `8px`）覆盖。
+壳层外边距可用 `--microshell-padding`（默认 `0 2px`）覆盖。
 
 ## Layout
 
@@ -138,13 +138,29 @@ test: {
 />
 ```
 
-The code API uses:
+The base-data endpoints default to `/api/base`. Each application should configure its own
+prefix once during startup, so the same component works in independently deployed modules:
 
-```text
-/api/base/code/{projectId}/{code}.json
+```ts
+import { setBaseDataApiPath } from '@openurp/sdk-vue'
+
+setBaseDataApiPath('/api/edu/grade')
 ```
 
-Code list cache keys use the project-sensitive form:
+The prefix can also be overridden per component with `api-base-path`. With the configured
+prefix `{base}`, the SDK uses:
+
+```text
+{base}/code/{projectId}/{code}.json
+{base}/semesters/{projectId}.json
+{base}/context/projects.json
+{base}/context/departments.json
+```
+
+`StudentPicker` is the current exception: student search still uses `/api/base/std/...`
+until that service is moved.
+
+Code list cache keys use the project-sensitive form (sessionStorage):
 
 ```text
 openurp.cache.dict.{code}.{projectId}
@@ -159,14 +175,14 @@ openurp.cache.semesters.{projectId}.{filter}
 Context APIs:
 
 ```text
-/api/base/context/projects.json
-/api/base/context/departments.json
+{base}/context/projects.json
+{base}/context/departments.json
 ```
 
 Context keys:
 
 ```text
-openurp.project.id
+beangle.ems.context.project_id
 openurp.cache.context.projects
 openurp.cache.context.departments.{projectId}
 ```

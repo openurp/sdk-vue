@@ -84,6 +84,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from 'vue'
 import { listSemesters } from '../api'
+import { baseDataUrl } from '../api/baseData'
 import type { Semester } from '../types'
 import { formatSemester, formatSemesterName, formatSemesterRange, resolveCurrentSemester, resolveDefaultSemester } from '../utils'
 
@@ -97,7 +98,9 @@ const props = withDefaults(
     modelValue?: string | number
     projectId?: string | number
     apiBaseUrl?: string
-    /** 外部已加载的学期列表；提供时直接使用，不再请求 `/api/base/semesters/{projectId}.json`。 */
+    /** API 前缀；默认 `/api/base`，模块内可设为 `/api/edu/xxx`。 */
+    apiBasePath?: string
+    /** 外部已加载的学期列表；提供时直接使用，不再请求学期接口。 */
     semesters?: Semester[] | null
     storageKey?: string
     placeholder?: string
@@ -151,7 +154,7 @@ const selectedLabel = computed(() => formatSemester(selectedSemester.value))
 const triggerLabel = computed(() => props.compact && selectedSemester.value ? formatCompactSemester(selectedSemester.value) : selectedLabel.value)
 const currentSemester = computed(() => resolveCurrentSemester(semesters.value))
 const currentSchoolYear = computed(() => currentSemester.value?.schoolYear || '')
-const requestPath = computed(() => props.projectId ? `/api/base/semesters/${props.projectId}.json?filter=${props.filter ?? 'active'}` : '')
+const requestPath = computed(() => props.projectId ? `${baseDataUrl(`/semesters/${props.projectId}.json`, props.apiBasePath)}?filter=${props.filter ?? 'active'}` : '')
 
 const yearGroups = computed<YearGroup[]>(() => {
   const groups = new Map<string, Semester[]>()
@@ -171,7 +174,7 @@ const yearGroups = computed<YearGroup[]>(() => {
 
 const activeSemesters = computed(() => yearGroups.value.find((group) => group.schoolYear === activeSchoolYear.value)?.semesters || [])
 
-watch(() => [props.projectId, props.apiBaseUrl], () => {
+watch(() => [props.projectId, props.apiBaseUrl, props.apiBasePath], () => {
   void reload()
 })
 
@@ -241,7 +244,7 @@ async function reload() {
   if (loadedKey.value === 'provided') loadedKey.value = ''
 
   if (!props.projectId) return
-  const loadKey = `${props.apiBaseUrl || ''}:${props.projectId}`
+  const loadKey = `${props.apiBaseUrl || ''}:${props.apiBasePath || ''}:${props.projectId}`
   if (loadedKey.value === loadKey) return
 
   loading.value = true
@@ -249,6 +252,7 @@ async function reload() {
   try {
     semesters.value = await listSemesters(props.projectId, {
       apiBaseUrl: props.apiBaseUrl,
+      apiBasePath: props.apiBasePath,
       filter: props.filter,
       cache: props.cache,
       cacheTtl: props.cacheTtl,

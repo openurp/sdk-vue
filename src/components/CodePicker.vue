@@ -27,6 +27,8 @@ const props = withDefaults(
     code: string
     name?: string
     apiBaseUrl?: string
+    /** API 前缀；默认 `/api/base`，模块内可设为 `/api/edu/xxx`。 */
+    apiBasePath?: string
     placeholder?: string
     disabled?: boolean
     clearable?: boolean
@@ -52,7 +54,7 @@ const emit = defineEmits<{
 const items = ref<CodeItem[]>([])
 const loading = ref(false)
 
-watch(() => [props.projectId, props.code], () => {
+watch(() => [props.projectId, props.code, props.apiBasePath], () => {
   void reload()
 })
 
@@ -66,6 +68,7 @@ async function reload() {
   try {
     items.value = await listCodeItems(props.projectId, props.code, {
       apiBaseUrl: props.apiBaseUrl,
+      apiBasePath: props.apiBasePath,
       cache: props.cache,
       cacheTtl: props.cacheTtl,
     })

@@ -1,15 +1,39 @@
 import type { Semester } from '../types'
 
 export function formatSemester(semester?: Semester | null) {
-  return semester ? `${semester.schoolYear}学年 ${formatSemesterName(semester)}` : ''
+  if (!semester) return ''
+  const schoolYear = String(semester.schoolYear || '').replace(/学年$/, '')
+  return schoolYear ? `${schoolYear}学年 ${formatSemesterTerm(semester.name)}` : formatSemesterTerm(semester.name)
 }
 
 export function formatSemesterName(semester?: Pick<Semester, 'name'> | null) {
-  if (!semester?.name) return ''
-  const name = String(semester.name)
-  if (/^\d+$/.test(name)) return `第${name}学期`
-  if (name.endsWith('学期')) return name
-  return `${name}学期`
+  return formatSemesterTerm(semester?.name)
+}
+
+/** 格式化学期名称片段：1 → 第1学期，上 → 上学期，第一学期保持原样。 */
+export function formatSemesterTerm(name?: string | number | null) {
+  const text = String(name ?? '').trim()
+  if (!text) return ''
+  if (/^第[0-9一二三四五六七八九十]+学期$/.test(text)) return text
+  if (/^\d+$/.test(text)) return `第${Number(text)}学期`
+  if (/^\d+学期$/.test(text)) return `第${Number.parseInt(text, 10)}学期`
+  if (/^[一二三四五六七八九十]+学期$/.test(text)) return `第${text}`
+  if (/^[一二三四五六七八九十]+$/.test(text)) return `第${text}学期`
+  if (text === '上' || text === '下') return `${text}学期`
+  if (text === '春') return '春季学期'
+  if (text === '秋') return '秋季学期'
+  if (text.endsWith('学期')) return text
+  return `${text}学期`
+}
+
+/** 格式化后端已拼好的学期文本：`2024-2025 1` → `2024-2025学年 第1学期`。 */
+export function formatSemesterLabel(value?: string | number | null) {
+  const text = String(value ?? '').trim()
+  if (!text) return ''
+  const matched = text.match(/^(\d{4}-\d{4})\s*(?:学年)?\s*(.*)$/)
+  if (!matched) return formatSemesterTerm(text)
+  const term = formatSemesterTerm(matched[2])
+  return term ? `${matched[1]}学年 ${term}` : `${matched[1]}学年`
 }
 
 export function formatSemesterRange(semester: Semester) {
