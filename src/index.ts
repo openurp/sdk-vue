@@ -5,9 +5,8 @@
  * 门户 UI 同步、契约常量）的唯一实现在 `@beangle/ems-app`，这里原样再导出，
  * 既有消费端的 `import { ... } from '@openurp/sdk-vue'` 无需改动。
  *
- * 依赖解析：ems-app 是正式 dependencies（当前 `^0.0.3`），不打包进本包，
- * 消费端由包管理器解析到同一份实例；本地联调请消费 registry 上的开发预览版
- * （`X.Y.Z-dev.<UTC 时间戳>`），不要在 package.json 里写 `link:`。
+ * 依赖解析：ems-app 由本包统一传递依赖，不打包进本包。应用只依赖 `@openurp/sdk-vue`，
+ * 不直接声明 ems-app，避免版本分叉和双实例；升级 ems-app 时统一升级本包。
  */
 export * from '@beangle/ems-app'
 // PC 独立部署壳（AppShell + 语言/主题/全屏开关）；移动端请勿引用（会带上 tdesign）

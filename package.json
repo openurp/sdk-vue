@@ -47,8 +47,8 @@
     "vue-router": "^4.5.0"
   },
   "dependencies": {
-    "@beangle/ems-app": "^0.0.4",
-    "@beangle/bui-vue": "^0.0.6"
+    "@beangle/bui-vue": "^0.0.6",
+    "@beangle/ems-app": "0.0.5-dev.20261217061743"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.1",
